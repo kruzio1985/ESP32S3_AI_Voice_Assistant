@@ -1,0 +1,48 @@
+# Build directories
+build/
+managed_components/
+.build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Configuration files (local/private)
+config.h
+sdkconfig.local
+.sdkconfig.old
+*.local
+
+# Secrets and credentials
+*.secret
+*.key
+*.pem
+.secrets/
+secrets.yaml
+
+# Compiled binaries
+*.bin
+*.elf
+*.a
+*.o
+
+# Logs
+*.log
+build_output.log
+
+# OS
+Thumbs.db
+.DS_Store
