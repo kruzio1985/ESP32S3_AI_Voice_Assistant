@@ -1,118 +1,117 @@
-# ESP AI Speaker
+# ESP32S3 AI Voice Assistant
 
-AI-powered voice control speaker for Home Assistant using ESP32, MQTT, and audio processing.
+ **Polish Voice-Controlled AI Assistant for Home Assistant**
 
-## Features
+A sophisticated ESP32-S3 based voice assistant that integrates seamlessly with Home Assistant via MQTT. Features dual LED rings for visual feedback, OLED status display, and Polish language support through local AI processing.
 
-- **Voice Control**: Record and process voice commands
-- **Home Assistant Integration**: Direct MQTT integration with HA
-- **Audio I/O**: Microphone input and speaker output
-- **LED Feedback**: Status indication via RGB LED
-- **Button Control**: Hardware buttons for recording and status
-- **OTA Updates**: Support for over-the-air firmware updates
+##  Features
 
-## Hardware Requirements
+### Core Functionality
+-  **Voice Input**: High-quality microphone recording with wake word detection
+-  **Audio Output**: I2S speaker for real-time response playback
+-  **AI Processing**: Integration with local DeepSeek/GPT-4 server
+-  **WiFi Connectivity**: Reliable STA mode with automatic reconnection
+-  **MQTT Integration**: Direct integration with Home Assistant
 
-- ESP32 (or compatible)
-- Microphone
-- Speaker/Audio output
-- RGB LED
-- Buttons (push-buttons)
-- WiFi connectivity
+### Hardware Features
+-  **Dual LED Rings**: Status ring (16 RGB) + Ambient ring (24 RGB)
+-  **OLED Display**: 128x64 SSD1306 status display
+-  **Hardware Controls**: Wake button, Mute button, Boot LED
+-  **Secure Configuration**: NVS flash storage with encryption
 
-## Software Setup
+### Smart Features
+-  **Home Automation**: Voice commands for lights, locks, sensors
+-  **Night Mode**: Time-based feature control
+-  **Status Monitoring**: Real-time device state via MQTT
+-  **Auto-Discovery**: Home Assistant compatible protocol
+-  **Polish Language**: Full Polish language support
 
-### 1. Configure WiFi and MQTT
+##  Hardware Requirements
 
-Copy the configuration template to create your local config:
+### Board
+- **ESP32-S3 (N16R8)** - 16MB Flash, 8MB PSRAM
+- USB-C for power and programming
+
+### Audio
+- I2S Microphone (I2S_NUM_1)
+- I2S Speaker amplifier (I2S_NUM_0)
+
+### Display & LEDs
+- SSD1306 OLED 128x64 (I2C)
+- WS2812B RGB LEDs (NeoPixel)
+
+### Communication
+- WiFi (built-in ESP32)
+- MQTT broker (Home Assistant or separate)
+
+##  Quick Start
+
+### 1. Configure Credentials
 
 ```bash
 cp main/config_template.h main/config.h
 ```
 
-Edit `main/config.h` and fill in your actual values:
-- **WIFI_SSID**: Your WiFi network name
-- **WIFI_PASSWORD**: Your WiFi password
-- **MQTT_BROKER_IP**: Your MQTT broker IP address
-- **MQTT_USERNAME**: MQTT broker username
-- **MQTT_PASSWORD**: MQTT broker password
-- **HTTP_AUDIO_SERVER_IP**: Your audio server IP (for voice processing)
-
-### 2. Build
-
-```bash
-./build_with_env.ps1
+Edit `main/config.h`:
+```c
+#define WIFI_SSID           "Your_Network"
+#define WIFI_PASSWORD       "Your_Password"
+#define MQTT_BROKER_IP      "192.168.1.X"
+#define MQTT_USERNAME       "mqtt_user"
+#define MQTT_PASSWORD       "mqtt_pass"
 ```
 
-Or using ESP-IDF directly:
+### 2. Build
 ```bash
 idf.py build
 ```
 
-### 3. Flash to Device
-
+### 3. Flash
 ```bash
-./flash_with_env.ps1 -port COM3
+idf.py -p /dev/ttyUSB0 flash
 ```
 
-Or using ESP-IDF:
+### 4. Monitor
 ```bash
-idf.py -p COM3 flash
+idf.py -p /dev/ttyUSB0 monitor
 ```
 
-### 4. Monitor Serial Output
+##  MQTT Topics
 
-```bash
-./monitor_with_env.ps1 -port COM3
-```
+**Published:**
+- `homeassistant/speaker/status`  Device state
+- `homeassistant/speaker/connected`  Online/offline (LWT)
 
-## Component Architecture
+**Subscribed:**
+- `homeassistant/speaker/tts`  Text to speak
+- `homeassistant/speaker/ambient/rgb`  "R,G,B" colors
+- `homeassistant/speaker/command`  Commands
 
-- **mqtt_app**: MQTT client communication
-- **mqtt_status**: Status publishing to Home Assistant
-- **audio_in**: Microphone input and processing
-- **audio_out**: Speaker output and beeping
-- **board_led**: RGB LED control
-- **buttons**: Hardware button handling
-- **ha**: Home Assistant discovery and integration
-- **http_audio**: HTTP client for audio server communication
+##  Documentation
 
-## Home Assistant Integration
+- [SETUP_GUIDE.md](SETUP_GUIDE.md) - Installation instructions
+- [Components](components/) - Component documentation
+- [.github/copilot-instructions.md](.github/copilot-instructions.md) - Development guide
 
-The device publishes status and subscribes to commands via MQTT:
+##  Security
 
-**Topics:**
-- `esp_ai_speaker/status` - Device status
-- `esp_ai_speaker/audio` - Audio data
-- `esp_ai_speaker/led` - LED control commands
-- `esp_ai_speaker/command` - Voice commands
-
-## Security Notes
-
-⚠️ **IMPORTANT**: 
-- Never commit your WiFi password or MQTT credentials to version control
-- Use `config.h` for local configuration (already in .gitignore)
+ Important:
+- Never commit `config.h` (it's in .gitignore)
 - Use strong MQTT passwords
-- Consider using Home Assistant's built-in encryption for MQTT
+- AI service keys stay on local server
 
-## Development
+##  License
 
-### Adding New Features
+MIT License
 
-1. Create new component in `components/`
-2. Add CMakeLists.txt with proper dependencies
-3. Register in main `CMakeLists.txt`
+##  Acknowledgments
 
-### Troubleshooting
+- ESP-IDF Framework
+- Home Assistant Community
+- PubSubClient library
 
-- Check WiFi connection: Monitor serial output for connection messages
-- MQTT connection issues: Verify broker IP, username, and password
-- Audio problems: Check microphone and speaker pins in configuration
+---
 
-## License
-
-[Add your license here]
-
-## Contributing
-
-[Add contribution guidelines]
+**Status**: Production Ready   
+**ESP-IDF**: v5.3.1+  
+**Board**: ESP32-S3 (N16R8)
